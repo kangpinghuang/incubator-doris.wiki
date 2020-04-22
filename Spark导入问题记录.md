@@ -7,7 +7,8 @@
 
 # 未完成
 合入前需完成：
-* mapping columns和几个hadoop udf
+* mapping columns
+* hadoop udf
 * date/datetime/decimal/largeint
 * bitmap_union聚合函数的优化
 * bitmap_dict和to_bitmap支持（wyb）
