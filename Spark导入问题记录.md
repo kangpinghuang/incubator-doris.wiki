@@ -12,3 +12,4 @@
 * fe提交全局字典加锁(wangbo)
 * Spark Load导入支持schema change
 * spark standalone cluster模式的job提交有问题（wyb）
+* 天粒度的全局字典支持
