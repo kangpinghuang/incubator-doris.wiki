@@ -1,4 +1,9 @@
 # 已经完成
+* 支持上游数据源为hive表/HDFS文件的Spark Load数据导入
+* 支持Spark Cluster参数（增删改）
+* 支持全局字典的构建
+* 支持分桶，排序，预聚合
+* 支持Fe提交Spark Load任务
 
 # 未完成
 合入前需完成：
@@ -14,3 +19,4 @@
 * Spark Load导入支持schema change
 * spark standalone cluster模式的job提交有问题（wyb）
 * 天粒度的全局字典支持(wangbo)
+* SparkDpp支持max_filter_ratio
