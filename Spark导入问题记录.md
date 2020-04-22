@@ -8,3 +8,4 @@
 * 生产过程中的中间表和etl生成的parquet文件清理
 * fe提交全局字典加锁
 * Spark Load导入支持schema change
+* spark standalone cluster模式的job提交有问题
