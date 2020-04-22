@@ -6,6 +6,7 @@
 * date/datetime/decimal/largeint
 * bitmap_union聚合函数的优化
 * bitmap_dict和to_bitmap支持（wyb）
+* SparkDpp写hdfs幂等操作
 
 后续计划：
 * 生产过程中的中间表和etl生成的parquet文件清理（wangbo、wyb）
