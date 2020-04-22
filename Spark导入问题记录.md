@@ -5,3 +5,5 @@
 * date/datetime/decimal/largeint
 * bitmap_union聚合函数的优化
 * bitmap_dict
+* 生产过程中的中间表清理
+* fe提交全局字典加锁
