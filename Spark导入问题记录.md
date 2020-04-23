@@ -4,6 +4,7 @@
 * 支持全局字典的构建
 * 支持分桶，排序，预聚合
 * 支持Fe提交Spark Load任务
+* bitmap_dict和to_bitmap函数支持（wyb）
 
 # 未完成
 合入前需完成：
@@ -11,7 +12,6 @@
 * hadoop udf
 * date/datetime/decimal/largeint
 * bitmap_union聚合函数的优化
-* bitmap_dict和to_bitmap支持（wyb）
 * SparkDpp写hdfs幂等操作
 
 后续计划：
