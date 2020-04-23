@@ -21,3 +21,4 @@
 * spark standalone cluster模式的job提交有问题（wyb）
 * 天粒度的全局字典支持(wangbo)
 * SparkDpp支持max_filter_ratio
+* 支持bitmap_hash
