@@ -22,3 +22,4 @@
 * 天粒度的全局字典支持(wangbo)
 * SparkDpp支持max_filter_ratio
 * 支持bitmap_hash(wangbo)
+* 支持临时分区导入（wyb）
