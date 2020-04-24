@@ -23,3 +23,4 @@
 * 支持bitmap_hash(wangbo)
 * 支持临时分区导入（wyb）
 * bitmap_union聚合函数的优化
+* 支持负导入
