@@ -11,7 +11,6 @@
 * mapping columns
 * hadoop udf
 * date/datetime/decimal/largeint
-* bitmap_union聚合函数的优化
 * SparkDpp写hdfs幂等操作
 
 后续计划：
@@ -23,3 +22,4 @@
 * SparkDpp支持max_filter_ratio
 * 支持bitmap_hash(wangbo)
 * 支持临时分区导入（wyb）
+* bitmap_union聚合函数的优化
