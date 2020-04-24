@@ -7,20 +7,26 @@
 * bitmap_dict和to_bitmap函数支持（wyb）
 
 # 未完成
-合入前需完成：
+## 合入前需完成
 * mapping columns
 * hadoop udf
 * date/datetime/decimal/largeint
 * SparkDpp写hdfs幂等操作
 
-后续计划：
+## 后续计划
+### 调度
 * 生产过程中的中间表和etl生成的parquet文件清理（wangbo、wyb）
-* fe提交全局字典加锁(wangbo)
-* Spark Load导入支持schema change
 * spark standalone cluster模式的job提交有问题（wyb）
+* 支持临时分区导入（wyb）
+
+### 全局字典
 * 天粒度的全局字典支持(wangbo)
+* fe提交全局字典加锁(wangbo)
+
+### dpp
+* 错误数据示例（打在err log或者使用LoadErrorHub）
+* 支持schema change（修改列类型）
 * SparkDpp支持max_filter_ratio
 * 支持bitmap_hash(wangbo)
-* 支持临时分区导入（wyb）
 * bitmap_union聚合函数的优化
 * 支持负导入
