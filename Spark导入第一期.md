@@ -1,8 +1,12 @@
 # 测试背景
 代码初次合并提交pr前的测试，主要是对已开发的功能完成校验，主要包括以下功能点
+* 支持上游数据源为单表hive表，导入单表的doris表
+* 支持上游数据源为hdfs，导入多张doris的表
+* 支持在Spark作业中进行分桶，排序与聚合
+* 支持数据类型short/int/long/bigint/largeint/double/float/decimal/date/datetime
+* 支持聚合函数max/min/sum/bitmap/hll/replace/replace_if_not_null
 
-本次测试暂时不进行验证的功能点
-
+本次测试暂不支持的功能点以及后续规划详见[Spark Load功能支持文档](https://github.com/kangpinghuang/incubator-doris/wiki/Spark-Load%E5%8A%9F%E8%83%BD%E6%94%AF%E6%8C%81%E6%96%87%E6%A1%A3)
 
 # 基本流程
 ## 测试目标
@@ -87,7 +91,7 @@
 3. 导入的过程中添加删除bitmap index
 4. 正在进行schema change的表导入（目前部分支持）
 5. 导入的时候副本均衡流程是否正常
-6. 空值测试
+6. 字段存在空值时的测试
     * bitmap列输入存在空值的测试，预期可以构建成功，且查询结果和hive表一致。
     * replace_if_not_null列输入存在空值时进行测试，预期可以构建成功，预期可以查询成功。
 
@@ -102,9 +106,11 @@
     * 单次导入数据去重基数分别在5kw，1亿，5亿，10亿
     * 观察各个步骤的导入耗时情况，观察各个步骤的资源使用情况
     * 观察bitmap UDAF的性能
+    * 观察全局字典构建以及
 2. 多去重列多rollup导入测试，可以从现有的线上环境
     * 新建多个rollup，每个rollup都包含若干个bitmap列
     * 单次导入数据去重基数分别在5kw，1亿，5亿，10亿
     * 观察各个步骤的导入耗时情况，观察各个步骤的资源使用情况
-    * 观察串行构建rollup方式的性能
+    * 观察串行构建Rollup方式的性能
+
 # 测试问题记录
