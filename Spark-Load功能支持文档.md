@@ -18,7 +18,6 @@
 * 生产过程中的中间表和etl生成的parquet文件清理（wangbo、wyb）
 * spark standalone cluster模式的job提交有问题（wyb）
 * 支持临时分区导入（wyb）
-* 输入数据0行时的支持(wangbo)
 
 ### 全局字典
 * 天粒度的全局字典支持(wangbo)
@@ -32,3 +31,4 @@
 * bitmap_union聚合函数的优化
 * 支持负导入
 * 支持duplicate模型
+* 输入数据0行时的支持(wangbo)
