@@ -5,6 +5,7 @@
 * 支持在Spark作业中进行分桶，排序与聚合
 * 支持数据类型short/int/long/bigint/largeint/double/float/decimal/date/datetime
 * 支持聚合函数max/min/sum/bitmap/hll/replace/replace_if_not_null
+* 支持的数据模型,aggregate/duplicate/unique
 
 本次测试暂不支持的功能点以及后续规划详见[Spark Load功能支持文档](https://github.com/kangpinghuang/incubator-doris/wiki/Spark-Load%E5%8A%9F%E8%83%BD%E6%94%AF%E6%8C%81%E6%96%87%E6%A1%A3)
 
@@ -29,7 +30,7 @@
     * 指定上游数据源为hdfs文件同时指定全局字典字段
          * 预期提交sql阶段抛出用户异常，暂不支持
 5. 持久化测试
-    * 分别早spark load job状态处于pending/loading/cancel/success状态下对fe进行多次重启，触发checkpoint
+    * 分别在spark load job状态处于pending/loading/cancel/success状态下对fe进行多次重启，触发checkpoint
     * 预期重启之后任务状态正常，且可以继续正常执行
    
 
@@ -57,6 +58,14 @@
     2.3 测试的表需要包括分区表和非分区表
     
     2.4 预期产出，构建可以成功，doris各个rollup的查询结果和hive数据能够保持一致
+3 其他聚合模型测试
+   
+    3.1 duplicate模型测试，schema需要包含全量的数据类型，执行导入操作。包含分区表和非分区表
+    3.2 unique模型测试，schema列和value列都需要指定全量的数据类型，然后执行导入操作。包含分区表和非分区表
+
+4 数据源为hdfs时，导入多张doris表的测试
+    * 新建多张doris表，schema任意
+    * 在一次导入任务中，完成对于多张这样的表的导入
 
 ## 全局字典模块
 1. 指定上游hive表名与字典列，提交load statement
@@ -78,12 +87,18 @@
 # 全量流程测试
 ## 测试目标
 验证新引入的功能是否能和已有功能一起正常工作
-1. 导入的过程中添加删除partition
-2. 导入的过程中添加删除rollup
+## 测试用例
+1. 分区删除验证。在提交Spark作业之后，执行以下分区删除操作
+    * 删除本次导入的部分分区，那么预期作业应该执行成功，未删除分区的数据可以正常导入
+    * 删除本次导入的全量分区，那么预期作业可以自动cancel
+    * 删除的分区不在本次导入的范围内，那么预期可以正确执行
+
+2. rollup删除验证。在提交Spark作业之后，执行以下删除rollup的操作
+    * 删除本次导入的部分rollup，那么预期作业可以执行成功，未删除的rollup可查可导入
+    * 删除本地导入的表，那么预期spark作业可以自动cancel
 3. 导入的过程中添加删除bitmap index
 4. 正在进行schema change的表导入（目前部分支持）
 5. 导入的时候副本均衡流程是否正常
-。。。
 
 # 异常流程
 1. 导入的过程中添加删除partition
@@ -100,14 +115,18 @@
 主要和现有的导入流程做对比，预期目标为新的load流程性能不能比现有的导入流程差
 
 ## 不包含全局字典的导入流程测试
+1 导入单个doris表的性能验证
+2 导入多个doris表的性能验证
 
 ## 包含全局字典的导入流程测试
+全局字典的测试可以从现有线上的数据集直接寻找测试用例
+
 1. 单去重列导入测试，单rollup测试
     * 单次导入数据去重基数分别在5kw，1亿，5亿，10亿
     * 观察各个步骤的导入耗时情况，观察各个步骤的资源使用情况
     * 观察bitmap UDAF的性能
-    * 观察全局字典构建以及
-2. 多去重列多rollup导入测试，可以从现有的线上环境
+    * 观察全局字典构建性能
+2. 多去重列多rollup导入测试
     * 新建多个rollup，每个rollup都包含若干个bitmap列
     * 单次导入数据去重基数分别在5kw，1亿，5亿，10亿
     * 观察各个步骤的导入耗时情况，观察各个步骤的资源使用情况
