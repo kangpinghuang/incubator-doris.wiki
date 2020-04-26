@@ -31,3 +31,4 @@
 * 支持bitmap_hash(wangbo)
 * bitmap_union聚合函数的优化
 * 支持负导入
+* 支持duplicate模型
