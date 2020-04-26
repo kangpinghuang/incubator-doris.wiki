@@ -111,7 +111,9 @@
 
 ## 不包含全局字典的导入流程测试
 1 上游数据源为hdfs时，导入单个doris表的性能验证
+
 1.1 包含模型,aggregate,unique,duplicate
+
 1.2 数据规模，亿级别？
 
 2 上游数据源为hdfs时，导入多个doris表的性能验证
