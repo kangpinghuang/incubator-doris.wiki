@@ -25,6 +25,7 @@
 
 ### dpp
 * 错误数据示例（打在err log或者使用LoadErrorHub）
+   (chenmingyu):LoadErrorHub 功能使用起来比较繁琐，这里建议能否直接在hdfs上生成一个错误数据的文件，可以供用户下载和查看？
 * 支持schema change（修改列类型）
 * SparkDpp支持max_filter_ratio
 * 支持bitmap_hash(wangbo)
