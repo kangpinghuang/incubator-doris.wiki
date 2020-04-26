@@ -5,6 +5,7 @@
 * 支持分桶，排序，预聚合
 * 支持Fe提交Spark Load任务
 * bitmap_dict和to_bitmap函数支持（wyb）
+* 支持的数据模型,aggregate/unique/duplicate
 
 # 未完成
 ## 合入前需完成
@@ -31,5 +32,4 @@
 * 支持bitmap_hash(wangbo)
 * bitmap_union聚合函数的优化
 * 支持负导入
-* 支持duplicate模型
 * 输入数据0行时的支持(wangbo)
