@@ -22,13 +22,29 @@
     * 指定上游数据源为hdfs文件同时指定全局字典字段
          * 预期提交sql阶段抛出用户异常，暂不支持
 ## Sparkdpp测试
+
 1. 数据类型与聚合类型测试
-1.1 上游数据源指定为hdfs
+
+    1.1 上游数据源指定为hdfs
     * key列指定全量的数据类型，value列指定max/min/replace/hll/sum/replace_if_not_null
     * 提交load stmt，预期可以构建成功，且数据可查，sql结果与hive表结果一致
-1.2 上游数据源指定为hive表
+
+    1.2 上游数据源指定为hive表
     * key列指定全量的数据类型，value列指定max/min/replace/hll/sum/replace_if_not_null/bitmap
     * 提交load stmt，预期可以构建成功，且数据可查，sql结果与hive表结果一致
+
+2. rollup与分区测试
+
+    2.1 新建包含多个rollup的doris表，rollup的设计要覆盖以下几种case
+    * 分层结构，每层若干个rollup，下一层可以由上一层计算出
+    * 分层结构，且多分支，rollup的顶点可能有多个
+    * 每个rollup都可以通过sql命中，从而方便数据的验证
+    
+    2.2 测试的数据类型和聚合类型全量
+    
+    2.3 测试的表需要包括分区表和非分区表
+    
+    2.4 预期产出，构建可以成功，doris各个rollup的查询结果和hive数据能够保持一致
 
 ## 全局字典模块
 1. 指定上游hive表名与字典列，提交load statement
