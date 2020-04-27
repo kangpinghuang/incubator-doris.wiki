@@ -46,6 +46,11 @@
     * key列指定全量的数据类型，value列指定sum/max/min/replace/replace_if_not_null/hll/bitmap
     * 提交load stmt，预期可以构建成功，且数据可查，sql结果与hive表结果一致
 
+    1.3 null的支持
+    * 包括从hdfs 和 hive表导入
+    * key列指定全量的数据类型，value列指定sum/max/min/replace/replace_if_not_null/hll/bitmap
+    * 提交load stmt，预期可以构建成功，且数据可查，sql结果正确
+
 2. rollup与分区测试
 
     2.1 新建包含多个rollup的doris表，rollup的设计要覆盖以下几种case
