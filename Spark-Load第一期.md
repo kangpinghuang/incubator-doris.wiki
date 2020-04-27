@@ -3,9 +3,9 @@
 * 支持上游数据源为单表hive表，导入单表的doris表
 * 支持上游数据源为hdfs，导入多张doris的表
 * 支持在Spark作业中进行分桶，排序与聚合
-* 支持数据类型short/int/long/bigint/largeint/double/float/decimal/date/datetime
-* 支持聚合函数max/min/sum/bitmap/hll/replace/replace_if_not_null
-* 支持的数据模型,aggregate/duplicate/unique
+* 支持数据类型boolean/tinyint/short/int/bigint/largeint/double/float/decimal/date/datetime/hll/bitmap
+* 支持聚合函数sum/max/min/bitmap_union/hll_union/replace/replace_if_not_null
+* 支持的数据模型aggregate/duplicate/unique
 
 本次测试暂不支持的功能点以及后续规划详见[Spark Load功能支持文档](https://github.com/kangpinghuang/incubator-doris/wiki/Spark-Load%E5%8A%9F%E8%83%BD%E6%94%AF%E6%8C%81%E6%96%87%E6%A1%A3)
 
@@ -15,9 +15,9 @@
 ## FE用户接口
 1. cluster参数增删改测试
 2. job cancel测试
-    * 提交一个load job，当处于pending阶段时cancel该任务，预期job处于cancel状态
-    * 提交一个load job，当处于etl阶段时cancel该任务，预期job处于cancel状态，且对应spark任务也处于cancel的状态
-    * 提交一个load job，当处于loading阶段时cancel该任务，预期job状态cancel状态，且doris表没有新增数据
+    * 提交一个load job，当处于pending阶段时cancel该任务，预期job处于cancelled状态
+    * 提交一个load job，当处于etl阶段时cancel该任务，预期job处于cancel状态，且对应spark任务也处于cancelled的状态
+    * 提交一个load job，当处于loading阶段时cancel该任务，预期job状态cancelled状态，且doris表没有新增数据
 3. spark参数指定
     每次提交load job时，指定spark运行时参数（包括内存executor等），查看spark作业该参数是否生效
 4. 场景支持测试，以下测试表结构可以比较简单，不需要覆盖全量的数据类型和聚合类型，只验证基本流程是否可以走通
@@ -30,20 +30,20 @@
     * 指定上游数据源为hdfs文件同时指定全局字典字段
          * 预期提交sql阶段抛出用户异常，暂不支持
 5. 持久化测试
-    * 分别在spark load job状态处于pending/loading/cancel/success状态下对fe进行多次重启，触发checkpoint
+    * 分别在spark load job状态处于pending/loading/cancelled/finished状态下对fe进行多次重启，触发checkpoint
     * 预期重启之后任务状态正常，且可以继续正常执行
    
 
-## Sparkdpp测试
+## Spark dpp测试
 
 1. 数据类型与聚合类型测试
 
     1.1 上游数据源指定为hdfs
-    * key列指定全量的数据类型，value列指定max/min/replace/hll/sum/replace_if_not_null
-    * 提交load stmt，预期可以构建成功，且数据可查，sql结果与hive表结果一致
+    * key列指定全量的数据类型，value列指定sum/max/min/replace/replace_if_not_null/hll
+    * 提交load stmt，预期可以构建成功，且数据可查，sql结果正确
 
     1.2 上游数据源指定为hive表
-    * key列指定全量的数据类型，value列指定max/min/replace/hll/sum/replace_if_not_null/bitmap
+    * key列指定全量的数据类型，value列指定sum/max/min/replace/replace_if_not_null/hll/bitmap
     * 提交load stmt，预期可以构建成功，且数据可查，sql结果与hive表结果一致
 
 2. rollup与分区测试
@@ -58,12 +58,13 @@
     2.3 测试的表需要包括分区表和非分区表
     
     2.4 预期产出，构建可以成功，doris各个rollup的查询结果和hive数据能够保持一致
-3 其他聚合模型测试
+
+3. 其他模型测试
    
     3.1 duplicate模型测试，schema需要包含全量的数据类型，执行导入操作。包含分区表和非分区表
     3.2 unique模型测试，schema列和value列都需要指定全量的数据类型，然后执行导入操作。包含分区表和非分区表
 
-4 数据源为hdfs时，导入多张doris表的测试
+4. 数据源为hdfs时，导入多张doris表的测试
     * 新建多张doris表，schema任意
     * 在一次导入任务中，完成对于多张这样的表的导入
 
@@ -72,9 +73,11 @@
     * 预期产出
         * 可以生成一张全局字典表
         * 可以生成一张hive中间表，该表的去重列类型为string，存储的值应该为编码后的int值
+
 2. 指定mapside join字段，提交load statement
     * 预期产出
         * 对hive中间表进行编码时，使用map side join而不是shuffle join
+
 3. 并行执行测试
     * 指定抽取去重字段阶段的并行度
         * 指定构建全局字典过程的并行度
@@ -113,12 +116,12 @@
 
 # 性能测试
 ## 测试目标
-主要和现有的导入流程做对比，预期目标为新的load流程性能不能比现有的导入流程差
+主要和现有的导入流程做对比，预期目标为Spark load在大数据量（10G+）性能比现有的导入方式好
 
 ## 不包含全局字典的导入流程测试
 1 上游数据源为hdfs时，导入单个doris表的性能验证
 
-1.1 包含模型,aggregate,unique,duplicate
+1.1 包含模型aggregate,unique,duplicate
 
 1.2 数据规模，亿级别？
 
