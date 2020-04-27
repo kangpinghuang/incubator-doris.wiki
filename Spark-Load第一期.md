@@ -13,7 +13,7 @@
 ## 测试目标
 主要验证本次开发的功能可用性
 ## FE用户接口
-1. cluster参数增删改测试
+1. etl cluster增删测试
 2. job cancel测试
     * 提交一个load job，当处于pending阶段时cancel该任务，预期job处于cancelled状态
     * 提交一个load job，当处于etl阶段时cancel该任务，预期job处于cancel状态，且对应spark任务也处于cancelled的状态
