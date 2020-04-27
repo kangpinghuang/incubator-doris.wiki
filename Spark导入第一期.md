@@ -15,9 +15,9 @@
 ## FE用户接口
 1. cluster参数增删改测试
 2. job cancel测试
-    提交一个load job，当处于pending阶段时cancel该任务，预期job处于cancel状态
-    提交一个load job，当处于etl阶段时cancel该任务，预期job处于cancel状态，且对应spark任务也处于cancel的状态
-    提交一个load job，当处于loading阶段时cancel该任务，预期job状态cancel状态，且doris表没有新增数据
+    * 提交一个load job，当处于pending阶段时cancel该任务，预期job处于cancel状态
+    * 提交一个load job，当处于etl阶段时cancel该任务，预期job处于cancel状态，且对应spark任务也处于cancel的状态
+    * 提交一个load job，当处于loading阶段时cancel该任务，预期job状态cancel状态，且doris表没有新增数据
 3. spark参数指定
     每次提交load job时，指定spark运行时参数（包括内存executor等），查看spark作业该参数是否生效
 4. 场景支持测试，以下测试表结构可以比较简单，不需要覆盖全量的数据类型和聚合类型，只验证基本流程是否可以走通
