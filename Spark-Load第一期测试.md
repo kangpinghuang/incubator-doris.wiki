@@ -115,9 +115,9 @@
 
 2. Spark Load时FE主从切换，验证导入是否可以成功
 
-3. Loading阶段停掉BE，验证Job是否可以正常结束（比如自动cancel）
+3. Loading阶段停掉BE，验证Job是否可以正常结束（比如超时自动cancel，重启be导入成功）
 
-4. Loading节点停掉broker，验证Job是否可以正常结束
+4. Loading节点停掉broker，验证Job是否可以正常结束（比如超时自动cancel，重启broker导入成功）
 
 # 性能测试
 ## 测试目标
