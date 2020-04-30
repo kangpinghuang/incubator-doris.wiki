@@ -28,7 +28,7 @@
     * 指定上游数据源为hdfs文件但不指定全局字典字段
          * 预期数据可以导入成功，导入数据可查
     * 指定上游数据源为hdfs文件同时指定全局字典字段
-         * 预期提交sql阶段抛出用户异常，暂不支持
+         * 处理PENDING状态的时候报错，任务取消
 5. 持久化测试
     * 分别在spark load job状态处于pending/loading/cancelled/finished状态下对fe进行多次重启，触发checkpoint
     * 预期重启之后任务状态正常，且可以继续正常执行
