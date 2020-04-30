@@ -12,7 +12,7 @@
 # 基本流程
 ## 测试目标
 主要验证本次开发的功能可用性
-## FE用户接口
+## FE用户接口（已测完）
 1. etl cluster增删测试（不支持改）
 2. job cancel测试
     * 提交一个load job，当处于pending阶段时cancel该任务，预期job处于cancelled状态
