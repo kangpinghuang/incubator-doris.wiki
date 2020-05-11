@@ -37,3 +37,4 @@
 * 使用Rdd计算代替基于spark sql的dataframe计算(wangbo)
 * 多Rollup并行（wangbo）
 * 单tablet过大时，拆分子桶并行落盘
+* largeint的支持
