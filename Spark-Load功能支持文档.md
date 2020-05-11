@@ -34,3 +34,5 @@
 * bitmap_union聚合函数的优化
 * 支持负导入
 * 输入数据0行时的支持(wangbo)
+* 使用Rdd计算代替基于spark sql的dataframe计算(wangbo)
+* 多Rollup并行（wangbo）
