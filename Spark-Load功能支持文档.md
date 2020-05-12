@@ -30,6 +30,7 @@
 * 支持largeint（kangping）
 * 支持原来的hadoop udf（kangping）
 * 输入数据0行时的支持（wangbo）
+
 // 后面这三个根据性能测试情况看吧
 * 多Rollup并行（kangping，wangbo）
 * 单tablet过大时，拆分子桶并行落盘（kangping，wangbo）
