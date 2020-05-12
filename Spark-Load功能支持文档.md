@@ -1,5 +1,5 @@
 ## 已经完成
-* 支持上游数据源为hive表/HDFS文件的Spark Load数据导入
+* 支持上游数据源为hive表/hdfs csv文件的数据导入
 * 支持Spark外部资源配置
 * 支持全局字典的构建
 * 支持分桶，排序，预聚合
@@ -8,8 +8,8 @@
 
 ## 后续计划
 ### 性能测试
-* bitmap hll类型性能优化，bitmap_union聚合函数优化（wangbo，kangping）
-* 与kylin、hadoop方式导入比较（wangbo，kangping）
+* bitmap hll类型性能测试及优化，bitmap_union聚合函数优化（wangbo，kangping）
+* 与kylin spark、原有的hadoop方式导入比较（wangbo，kangping）
 * loading阶段慢，parquet读性能测试（wyb）
 
 ### 调度
@@ -29,6 +29,7 @@
 * 支持bitmap_hash函数（wangbo）
 * 支持largeint（kangping）
 * 支持原来的hadoop udf（kangping）
+* 支持hdfs其他格式文件导入（kangping）
 * 输入数据0行时的支持（wangbo）
 
 // 后面这三个根据性能测试情况看吧
