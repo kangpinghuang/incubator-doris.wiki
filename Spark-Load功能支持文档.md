@@ -1,9 +1,9 @@
 ## 已经完成
 * 支持上游数据源为hive表/HDFS文件的Spark Load数据导入
-* 支持Spark Cluster参数（增删改）
+* 支持Spark外部资源配置
 * 支持全局字典的构建
 * 支持分桶，排序，预聚合
-* 支持的数据模型,aggregate/unique/duplicate
+* 支持的数据模型，aggregate/unique/duplicate
 * 支持的类型，除largeint
 
 ## 后续计划
