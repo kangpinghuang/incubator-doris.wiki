@@ -35,4 +35,15 @@
 // 后面这三个根据性能测试情况看吧
 * 多Rollup并行（kangping，wangbo）
 * 单tablet过大时，拆分子桶并行落盘（kangping，wangbo）
-* 使用Rdd计算代替基于spark sql的dataframe计算（spark sql如果有性能问题的话）(kangping，wangbo[0518~0529])
+* 使用Rdd计算代替基于spark sql的dataframe计算（spark sql如果有性能问题的话）(kangping，wangbo)
+
+### wangbo Todo List
+1 导入性能优化 [0518~0529]
+   * 对比Kylin
+   * 优化bitmap/hll
+
+2 fe提交全局字典加锁[2 week]
+
+3 天粒度的全局字典支持 [2 week]
+
+
