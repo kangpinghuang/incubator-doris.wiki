@@ -8,8 +8,8 @@
 
 ## 后续计划
 ### 性能测试
-* bitmap hll类型性能测试及优化，bitmap_union聚合函数优化（wangbo[0518~0529],kangping）
-* 与kylin spark、原有的hadoop方式导入比较（wangbo[0518~0529]，kangping）
+* bitmap hll类型性能测试及优化，bitmap_union聚合函数优化（wangbo,kangping）
+* 与kylin spark、原有的hadoop方式导入比较（wangbo，kangping）
 * loading阶段慢，parquet读性能测试（wyb）
 
 ### 调度
@@ -20,8 +20,8 @@
 * 支持job的resume（wyb)
 
 ### 全局字典
-* 天粒度的全局字典支持（wangbo[2 week])
-* fe提交全局字典加锁（wangbo[2 week]）
+* 天粒度的全局字典支持（wangbo)
+* fe提交全局字典加锁（wangbo）
 
 ### dpp
 * 错误数据示例在hdfs上生成一个错误数据的文件，可以供用户下载和查看（kangping）
@@ -42,7 +42,7 @@
    * 对比Kylin
    * 优化bitmap/hll
 
-2 fe提交全局字典加锁[2 week]
+2 fe提交全局字典加锁[2 week]，前置依赖->调度框架稳定
 
 3 天粒度的全局字典支持 [2 week]
 
