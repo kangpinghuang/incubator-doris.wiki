@@ -67,3 +67,11 @@
     有bigint类型且导入值较大时报错
 
     导入表为单分区表时报错Field "XX" does not exist
+
+3. Dpp功能验证[2 week]
+   
+    验证spark分桶结果与doris分桶结果的一致性，以及数据是否被正确分配至桶
+
+    验证spark构建rollup tree的结果正确性
+
+    验证统计错误行、过滤行的counter是否能返回fe并展现给用户
