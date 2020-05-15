@@ -52,3 +52,12 @@
 2. Loadstmt中支持hive表多表导入 [1-2天]
 
 3. 合代码
+
+### xuyang Todo List
+1. 对比spark导入和hadoop导入的性能 [1-2天]
+    使用ssb测试数据集，sf设定为1， 10， 100等不同粒度进行导入对比
+    使用厂内环境与相同的资源，对比导入数据的正确性、耗时
+2. 排查并修复验证spark导入过程中发现的异常[1 week]
+    使用partition key时出现的空指针错误
+    有bigint类型且导入值较大时报错
+    导入表为单分区表时报错Field "XX" does not exist
