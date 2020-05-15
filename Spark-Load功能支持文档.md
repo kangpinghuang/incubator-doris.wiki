@@ -51,7 +51,9 @@
 
 2. Loadstmt中支持hive表多表导入 [1-2天]
 
-3. 合代码
+3. FE调度部分提pr[1-2天]
+
+4. BE push部分提pr[1天]
 
 ### xuyang Todo List
 1. 对比spark导入和hadoop导入的性能 [1-2天]
