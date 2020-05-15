@@ -46,4 +46,9 @@
 
 3 天粒度的全局字典支持 [2 week]
 
+### wyb Todo List
+1. loading阶段慢，parquet读性能测试 [1-2天]
 
+2. Loadstmt中支持hive表多表导入 [1-2天]
+
+3. 合代码
