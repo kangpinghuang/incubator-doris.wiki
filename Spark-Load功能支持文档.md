@@ -64,11 +64,13 @@
 
 2. 排查并修复验证spark导入过程中发现的异常[1 week]
 
-    使用partition key时出现的空指针错误
+    使用partition key时出现的空指针错误 [完成]
 
-    有bigint类型且导入值较大时报错
+    有bigint类型且导入值较大时报错 [不支持largeint]
 
-    导入表为单分区表时报错Field "XX" does not exist
+    导入表为单分区表时报错Field "XX" does not exist [不支持replace类型]
+
+    表设置多副本导入时发现副本不一致 [完成]
 
 3. Dpp功能验证[2 week]
    
