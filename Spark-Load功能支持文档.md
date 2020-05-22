@@ -38,10 +38,8 @@
 * 使用Rdd计算代替基于spark sql的dataframe计算（spark sql如果有性能问题的话）(kangping，wangbo)
 
 ### wangbo Todo List
-1 导入性能优化 [0518~0529]
-   * 对比Kylin
-   * 优化bitmap/hll
-
+1 导入性能优化 
+   * 聚合阶段改RDD（完成）
 2 fe提交全局字典加锁[2 week]，前置依赖->调度框架稳定
 
 3 天粒度的全局字典支持 [2 week]
