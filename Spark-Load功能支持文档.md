@@ -68,7 +68,7 @@
 
     有bigint类型且导入值较大时报错 [不支持largeint]
 
-    导入表为单分区表时报错Field "XX" does not exist [不支持replace类型]
+    导入表为单分区表时报错Field "XX" does not exist [等待replace类型合入]
 
     表设置多副本导入时发现副本不一致 [完成]
 
